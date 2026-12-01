@@ -1,5 +1,6 @@
 <script lang="ts">
     import { onMount } from "svelte";
+
     import {
         Chart,
         LineController,
@@ -8,7 +9,7 @@
         LinearScale,
         CategoryScale,
         Tooltip,
-        Legend
+        Legend,
     } from "chart.js";
 
     import type { ActivityPerMinute } from "#lib/types/dashboard.js";
@@ -20,7 +21,7 @@
         LinearScale,
         CategoryScale,
         Tooltip,
-        Legend
+        Legend,
     );
 
     interface Props {
@@ -30,41 +31,89 @@
     let { activities }: Props = $props();
 
     let canvas: HTMLCanvasElement;
-    let chart: Chart | undefined;
+    let chart = $state<Chart | undefined>(undefined);
 
     onMount(() => {
         chart = new Chart(canvas, {
             type: "line",
+
             data: {
                 labels: [],
+
                 datasets: [
                     {
                         label: "Posts",
                         data: [],
-                        borderColor: "#38bdf8",
-                        tension: 0.3
+                        borderColor: "#64748b",
+                        backgroundColor: "rgba(100, 116, 139, 0.08)",
+                        borderWidth: 2,
+                        pointRadius: 2,
+                        tension: 0.3,
                     },
                     {
                         label: "Likes",
                         data: [],
-                        borderColor: "#f472b6",
-                        tension: 0.3
+                        borderColor: "#94a3b8",
+                        backgroundColor: "rgba(148, 163, 184, 0.08)",
+                        borderWidth: 2,
+                        pointRadius: 2,
+                        tension: 0.3,
                     },
                     {
                         label: "Reposts",
                         data: [],
-                        borderColor: "#a78bfa",
-                        tension: 0.3
-                    }
-                ]
+                        borderColor: "#475569",
+                        backgroundColor: "rgba(71, 85, 105, 0.08)",
+                        borderWidth: 2,
+                        pointRadius: 2,
+                        tension: 0.3,
+                    },
+                ],
             },
+
             options: {
                 responsive: true,
-                maintainAspectRatio: false
-            }
+                maintainAspectRatio: false,
+
+                plugins: {
+                    legend: {
+                        position: "top",
+                        labels: {
+                            color: "#64748b",
+                            usePointStyle: true,
+                            boxWidth: 8,
+                        },
+                    },
+                },
+
+                scales: {
+                    x: {
+                        ticks: {
+                            color: "#94a3b8",
+                            maxTicksLimit: 12,
+                        },
+                        grid: {
+                            color: "#f1f5f9",
+                        },
+                    },
+
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            color: "#94a3b8",
+                            precision: 0,
+                        },
+                        grid: {
+                            color: "#e2e8f0",
+                        },
+                    },
+                },
+            },
         });
 
-        return () => chart?.destroy();
+        return () => {
+            chart?.destroy();
+        };
     });
 
     $effect(() => {
@@ -72,20 +121,23 @@
 
         if (!chart) return;
 
-        chart.data.labels = data.map(item =>
-            new Date(item._id).toLocaleTimeString()
+        chart.data.labels = data.map((item) =>
+            new Date(item._id).toLocaleTimeString([], {
+                hour: "2-digit",
+                minute: "2-digit",
+            }),
         );
 
-        chart.data.datasets[0].data = data.map(item => item.posts);
-        chart.data.datasets[1].data = data.map(item => item.likes);
-        chart.data.datasets[2].data = data.map(item => item.reposts);
+        chart.data.datasets[0].data = data.map((item) => item.posts);
+        chart.data.datasets[1].data = data.map((item) => item.likes);
+        chart.data.datasets[2].data = data.map((item) => item.reposts);
 
         chart.update();
     });
 </script>
 
-<div class="rounded-xl border border-slate-700 bg-slate-800 p-5">
-    <h2 class="mb-5 text-lg font-semibold text-white">
+<div class="rounded-xl border border-slate-200 bg-white p-5">
+    <h2 class="mb-5 text-lg font-semibold text-slate-900">
         Activity Per Minute
     </h2>
 
