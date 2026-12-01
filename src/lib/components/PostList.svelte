@@ -139,15 +139,6 @@
                             </p>
                         </div>
 
-                        <a
-                            href={originalPosts[post._id]?.url ?? getBlueskyUrl(post._id)}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-indigo-600 hover:text-indigo-800 hover:underline"
-                        >
-                            View original on Bluesky
-                            <span aria-hidden="true">↗</span>
-                        </a>
                     </div>
 
                     <!-- Engagement Statistics -->
