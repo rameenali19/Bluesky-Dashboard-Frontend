@@ -15,55 +15,55 @@ class DashboardApi {
 
   // Get dashboard statistics
   async getDashboardStats() {
-    const request = await this.apiClient.get("/stats/dashboard");
+    const request = await this.apiClient.get("/api/stats/dashboard");
     return request.data;
   }
 
   // Get most liked posts
   async getMostLikedPosts() {
-    const request = await this.apiClient.get("/stats/most-liked-posts");
+    const request = await this.apiClient.get("/api/stats/most-liked-posts");
     return request.data;
   }
 
   // Get most reposted posts
   async getMostRepostedPosts() {
-    const request = await this.apiClient.get("/stats/most-reposted-posts");
+    const request = await this.apiClient.get("/api/stats/most-reposted-posts");
     return request.data;
   }
 
   // Get activity per minute
   async getActivityPerMinute() {
-    const request = await this.apiClient.get("/stats/activity-per-minute");
+    const request = await this.apiClient.get("/api/stats/activity-per-minute");
     return request.data;
   }
 
   // Get trending keywords
   async getKeywords() {
-    const request = await this.apiClient.get("/stats/keywords");
+    const request = await this.apiClient.get("/api/stats/keywords");
     return request.data;
   }
 
   // Get trending hashtags
   async getHashtags() {
-    const request = await this.apiClient.get("/stats/hashtags");
+    const request = await this.apiClient.get("/api/stats/hashtags");
     return request.data;
   }
 
   // Get MongoDB document counts
   async getDocumentCount() {
-    const request = await this.apiClient.get("/pipeline/document-count");
+    const request = await this.apiClient.get("/api/pipeline/document-count");
     return request.data;
   }
 
   // Get unsynced PostgreSQL rows
   async getUnsyncedRows() {
-    const request = await this.apiClient.get("/pipeline/unsynced-count");
+    const request = await this.apiClient.get("/api/pipeline/unsynced-count");
     return request.data;
   }
 
   // Get last Jetstream sequence
   async getLastSeq() {
-    const request = await this.apiClient.get("/pipeline/last-seq");
+    const request = await this.apiClient.get("/api/pipeline/last-seq");
     return request.data;
   }
 
