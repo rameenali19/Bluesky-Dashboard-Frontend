@@ -21,6 +21,24 @@
 
     const dashboardApi = DashboardApi.getAPI();
 
+    // Extract data from either a direct response or a response envelope.
+    function extractData<T>(response: any): T {
+        return response?.data !== undefined
+            ? response.data
+            : response;
+    }
+
+    // Ensure the API returned an array.
+    function extractArray<T>(response: any, name: string): T[] {
+        const data = extractData<T[]>(response);
+
+        if (!Array.isArray(data)) {
+            throw new Error(`${name} API did not return an array.`);
+        }
+
+        return data;
+    }
+
     let stats = $state<DashboardStats>({
         posts: 0,
         likes: 0,
@@ -55,14 +73,14 @@
     onMount(async () => {
         try {
             const [
-                statsData,
-                likedPostsData,
-                repostedPostsData,
-                activityData,
-                keywordsData,
-                hashtagsData,
-                documentCountsData,
-                unsyncedRowsData,
+                statsResponse,
+                likedPostsResponse,
+                repostedPostsResponse,
+                activityResponse,
+                keywordsResponse,
+                hashtagsResponse,
+                documentCountsResponse,
+                unsyncedRowsResponse,
             ] = await Promise.all([
                 dashboardApi.getDashboardStats(),
                 dashboardApi.getMostLikedPosts(),
@@ -74,21 +92,53 @@
                 dashboardApi.getUnsyncedRows(),
             ]);
 
-            stats = statsData;
+            stats = extractData<DashboardStats>(statsResponse);
 
-            mostLikedPosts = likedPostsData;
-            mostRepostedPosts = repostedPostsData;
+            mostLikedPosts = extractArray<Post>(
+                likedPostsResponse,
+                "Most liked posts"
+            );
+
+            mostRepostedPosts = extractArray<Post>(
+                repostedPostsResponse,
+                "Most reposted posts"
+            );
+
+            activities = extractArray<ActivityPerMinute>(
+                activityResponse,
+                "Activity"
+            ).reverse();
+
+            keywords = extractArray<TrendingKeyword>(
+                keywordsResponse,
+                "Keywords"
+            );
+
+            hashtags = extractArray<TrendingHashtag>(
+                hashtagsResponse,
+                "Hashtags"
+            );
+
+            // Use dashboard statistics for the total post count.
+            documentCounts = {
+                ...extractData<DocumentCounts>(documentCountsResponse),
+                posts: stats.posts,
+            };
+
+            unsyncedRows = extractData<UnsyncedRows>(
+                unsyncedRowsResponse
+            );
 
             // Combine both post lists.
             const combinedPosts: Post[] = [
-                ...likedPostsData,
-                ...repostedPostsData,
+                ...mostLikedPosts,
+                ...mostRepostedPosts,
             ];
 
             // Remove duplicate posts using their post URI.
             const uniquePosts = Array.from(
                 new Map(
-                    combinedPosts.map((post: Post) => [
+                    combinedPosts.map((post) => [
                         post._id,
                         post,
                     ])
@@ -110,15 +160,13 @@
                 })
                 .slice(0, 2);
 
-            activities = [...activityData].reverse();
-            keywords = keywordsData;
-            hashtags = hashtagsData;
-            documentCounts = documentCountsData;
-            unsyncedRows = unsyncedRowsData;
-
         } catch (err) {
             console.error("Failed to load dashboard data:", err);
-            error = "Failed to load dashboard data. Check your API server.";
+
+            error = err instanceof Error
+                ? err.message
+                : "Failed to load dashboard data. Check your API server.";
+
         } finally {
             loading = false;
         }
