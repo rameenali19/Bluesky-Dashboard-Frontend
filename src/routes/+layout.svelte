@@ -9,7 +9,7 @@
 
 <svelte:head>Bluesky Dashboard</svelte:head>
 
-<div class="min-h-screen bg-[rgb(248,240,225)]">
+<div class="min-h-screen">
 	<Sidebar {isOpen} />
 
 	<main
