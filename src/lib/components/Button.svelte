@@ -1,22 +1,21 @@
 <script lang="ts">
-	import Icon from '#lib/components/Icon.svelte';
-	import {
-		buttonVariants,
-		baseButtonStyle,
-		textSizes,
-		fontWeights
-	} from '#lib/constants/button.ts';
-	import type { iconMap } from '#lib/constants/icon.ts';
+	import type { Component } from 'svelte';
 
-	type iconName = keyof typeof iconMap;
+	export const buttonVariants = {} as const;
+	export const fontWeights = {} as const;
+
+	export const textSizes = {} as const;
+
+	export const baseButtonStyle = ' ';
+
 	let {
 		text = '',
 		variant,
 		textSize,
+		icon: Icon,
+		iconClassName,
 		fontWeight,
 		onclick = () => {},
-		imageName = '',
-		imageClassName = '',
 		onmouseenter = () => {},
 		onmouseleave = () => {}
 	}: {
@@ -24,9 +23,9 @@
 		variant: keyof typeof buttonVariants;
 		textSize: keyof typeof textSizes;
 		fontWeight: keyof typeof fontWeights;
+		icon?: Component;
+		iconClassName?: string;
 		onclick: () => void;
-		imageName: iconName | '';
-		imageClassName?: string;
 		onmouseenter: () => void;
 		onmouseleave: () => void;
 	} = $props();
@@ -39,8 +38,8 @@
 </script>
 
 <button class={className} {onclick} {onmouseenter} {onmouseleave}>
-	{#if imageName}
-		<Icon name={imageName} className={imageClassName} />
+	{#if Icon}
+		<Icon class={iconClassName} />
 	{/if}
 	{text}
 </button>
