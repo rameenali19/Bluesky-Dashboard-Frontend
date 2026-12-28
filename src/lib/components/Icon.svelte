@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { iconMap } from '#lib/constants/iconMap.ts';
+	import { iconMap } from '#lib/constants/icon.ts';
 
 	let {
 		name,
