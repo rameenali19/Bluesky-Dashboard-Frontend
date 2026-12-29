@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { Layers, House, Trophy, Flame, Activity, PanelBottom } from 'lucide-svelte';
+	import { page } from '$app/state';
 
 	let { isOpen } = $props();
 
@@ -26,22 +27,23 @@
 		},
 		{
 			href: '/Pipeline',
-			text: 'Pipeline Health',
+			text: 'Pipeline Check',
 			icon: Layers
 		}
 	] as const;
 </script>
 
-<div
-	class={`mt-3 flex flex-col px-2 text-sm text-[#17384A]
-     ${isOpen && 'duration-500'}`}
->
+<div class="mt-3 flex flex-col px-2 text-sm">
 	{#each navigation as panel}
-		<a href={panel.href} class="flex gap-3 py-3"
-    >
-			<panel.icon />
+		<a
+			href={panel.href}
+			class={`flex gap-2 rounded-lg px-3 py-3 font-medium
+			 ${page.url.pathname === panel.href ? 'bg-[#d8e7fa] text-[#0767ce]' : 'text-[#56627F]'}
+      transition duration-200 hover:scale-105`}
+		>
+			<panel.icon strokeWidth={2.5} />
 			{#if isOpen}
-				{panel.text}
+				<h1>{panel.text}</h1>
 			{/if}
 		</a>
 	{/each}

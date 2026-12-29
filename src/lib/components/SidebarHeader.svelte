@@ -1,16 +1,17 @@
 <script lang="ts">
 	import blueskyIcon from '../assets/icons/bluesky_logo.png';
 
-	let { isOpen } = $props();
+	let { isOpen, toggleSidebar } = $props();
 </script>
 
-<div class="flex items-center gap-3 py-3 text-xl font-bold text-[#17384A]">
-	<button
-		onclick={() => {
-			isOpen = !isOpen;
-		}}
-	>
-		<img src={blueskyIcon} alt="bluesky icon" class="h-10" />
+<div class="flex h-16 items-center gap-3 text-xl font-bold text-[#17384A]">
+	<button onclick={toggleSidebar}>
+		<img
+			src={blueskyIcon}
+			alt="bluesky icon"
+			class="hover: h-10 cursor-pointer transition
+     duration-200 hover:scale-110"
+		/>
 	</button>
 	{#if isOpen}
 		<div>

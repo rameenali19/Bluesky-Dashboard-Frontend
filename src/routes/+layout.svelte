@@ -8,7 +8,7 @@
 </script>
 
 <div class="min-h-screen">
-	<Sidebar {isOpen} />
+	<Sidebar {isOpen} toggleSidebar={() => (isOpen = !isOpen)} />
 
 	<main
 		class={`
