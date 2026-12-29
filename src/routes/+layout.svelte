@@ -7,8 +7,6 @@
 	let isOpen = $state(true);
 </script>
 
-<svelte:head>Bluesky Dashboard</svelte:head>
-
 <div class="min-h-screen">
 	<Sidebar {isOpen} />
 

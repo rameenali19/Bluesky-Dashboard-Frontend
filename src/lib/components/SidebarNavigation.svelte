@@ -33,15 +33,13 @@
 </script>
 
 <div
-	class={`mt-3 flex flex-col gap-2 px-2 text-sm 
+	class={`mt-3 flex flex-col px-2 text-sm text-[#17384A]
      ${isOpen && 'duration-500'}`}
 >
 	{#each navigation as panel}
-		<a href={panel.href} class="flex "
+		<a href={panel.href} class="flex gap-3 py-3"
     >
-			<panel.icon 
-      
-      />
+			<panel.icon />
 			{#if isOpen}
 				{panel.text}
 			{/if}
