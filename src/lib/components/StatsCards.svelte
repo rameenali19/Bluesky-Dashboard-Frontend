@@ -14,7 +14,7 @@
 	];
 </script>
 
-<div class="flex flex-col gap-10">
+<div class="flex flex-col gap-5">
 	<div class="flex justify-start gap-10">
 		{#each statsCards as card}
 			<div
