@@ -1,10 +1,12 @@
 <script lang="ts">
 	import { SquareText, RotateCcwSquare, Heart, Trash } from '@lucide/svelte';
+	import BlueskyApi from '../api/blueskyApi';
+	import { onMount } from 'svelte';
 
 	const statsCards = [
-		{ text: 'Total Posts', bgColor: 'bg-[#1686FD]', icon: SquareText },
-		{ text: 'Total Reposts', bgColor: 'bg-[#079B62]', icon: RotateCcwSquare },
-		{ text: 'Total Likes', bgColor: 'bg-[#f24747]', icon: Heart }
+		{ text: 'Total Posts', bgColor: 'bg-[#1686FD]', icon: SquareText, id: 'posts' },
+		{ text: 'Total Reposts', bgColor: 'bg-[#079B62]', icon: RotateCcwSquare, id: 'reposts' },
+		{ text: 'Total Likes', bgColor: 'bg-[#f24747]', icon: Heart, id: 'likes' }
 	];
 
 	const deleteCards = [
@@ -12,6 +14,13 @@
 		{ text: 'Deleted Reposts', bgColor: 'bg-[#7883AD]', icon: Trash },
 		{ text: 'Deleted Likes', bgColor: 'bg-[#7883AD]', icon: Trash }
 	];
+
+	let data = $state(0);
+
+	onMount(async () => {
+		const api = BlueskyApi.getApi();
+		data = await api.getDashboardStats();
+	});
 </script>
 
 <div class="flex flex-col gap-5">
@@ -39,7 +48,7 @@
 					<h1 class="text-sm font-semibold text-[#56627F]">
 						{card.text}
 					</h1>
-					<h1 class="text-3xl font-bold text-[#17384A]">1000</h1>
+					<h1 class="text-3xl font-bold text-[#17384A]">data.{card.id}</h1>
 				</div>
 			</div>
 		{/each}

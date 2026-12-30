@@ -15,6 +15,12 @@ class BlueskyApi {
     return this.instance;
   }
 
+
+  //Getting dashboard stats
+  async getDashboardStats() {
+    const request = await this.apiClient.get("/stats/dashboard");
+    return request.data;
+  }
 }
 
 export default BlueskyApi;
