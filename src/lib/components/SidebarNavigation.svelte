@@ -6,49 +6,30 @@
 	let { isOpen } = $props();
 
 	const navigation = [
-		{
-			href: '/',
-			text: 'Stats',
-			icon: House
-		},
-		{
-			href: '/Activity',
-			text: 'Activity',
-			icon: Activity
-		},
-		{
-			href: '/Trending',
-			text: 'Trending',
-			icon: Flame
-		},
-		{
-			href: '/Posts',
-			text: 'Top Posts',
-			icon: Trophy
-		},
-		{
-			href: '/Pipeline',
-			text: 'Pipeline Check',
-			icon: Layers
-		}
+		{ href: '/', text: 'Stats', icon: House },
+		{ href: '/Activity', text: 'Activity', icon: Activity },
+		{ href: '/Trending', text: 'Trending', icon: Flame },
+		{ href: '/Posts', text: 'Top Posts', icon: Trophy },
+		{ href: '/Pipeline', text: 'Pipeline Check', icon: Layers }
 	] as const;
 </script>
 
-<div class="mt-3 flex flex-col px-2 text-sm">
+<div class="mt-3 flex w-full flex-col text-sm">
 	<Tooltip.Provider delayDuration={200}>
 		{#each navigation as panel}
 			<Tooltip.Root>
 				<Tooltip.Trigger>
 					<a
 						href={panel.href}
-						class={`flex gap-2 rounded-lg px-3 py-3 font-medium
-			 ${page.url.pathname === panel.href ? 'bg-[#d8e7fa] text-[#0767ce]' : 'text-[#56627F]'}
-      transition duration-200 hover:scale-105`}
+						class={`flex gap-2 rounded-lg px-4 py-3 font-medium
+			 ${page.url.pathname === panel.href ? 'bg-[#d8e7fa] text-[#0767ce]' : 'text-[#56627F]'} hover:scale-105`}
 					>
-						<panel.icon strokeWidth={2.5} />
-						{#if isOpen}
-							<h1>{panel.text}</h1>
-						{/if}
+						<panel.icon strokeWidth={2.5} class="shrink-0" />
+						<h1
+							class={`whitespace-nowrap transition duration-200 ${isOpen ? 'w-auto opacity-100' : 'w-0 opacity-0'}`}
+						>
+							{panel.text}
+						</h1>
 					</a>
 				</Tooltip.Trigger>
 
