@@ -1,7 +1,7 @@
 <script lang="ts">
 	let { isOpen, toggleSidebar } = $props();
 	import SidebarNavigation from './SidebarNavigation.svelte';
-	import background from '../assets/icons/background.png';
+	import background from '../assets/images/background.png';
 	import SidebarHeader from './SidebarHeader.svelte';
 </script>
 

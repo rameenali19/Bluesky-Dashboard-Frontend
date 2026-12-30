@@ -1,5 +1,5 @@
 <script lang="ts">
-	import blueskyIcon from '../assets/icons/bluesky_logo.png';
+	import blueskyIcon from '../assets/images/bluesky_logo.png';
 
 	let { isOpen, toggleSidebar } = $props();
 </script>
