@@ -7,7 +7,7 @@
 
 <nav
 	class={`fixed top-0 left-0 z-50 h-screen text-white shadow-xl ${isOpen ? 'w-49' : 'w-20'}
-  flex flex-col items-center bg-cover bg-center bg-no-repeat p-3 duration-300 ease-in-out
+  flex flex-col items-center bg-cover bg-center bg-no-repeat p-3 duration-500 ease-in-out
 	`}
 	style={`background-image:url("${background}")`}
 >
