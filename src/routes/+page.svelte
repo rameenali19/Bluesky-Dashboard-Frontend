@@ -4,7 +4,7 @@
 	import StatsCards from '#lib/components/StatsCards.svelte';
 </script>
 
-<div class="flex flex-col">
+<div class="flex flex-col mt-3">
 	<DashboardHeader />
 	<StatsCards />
 	<DashboardFooter />

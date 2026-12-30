@@ -12,8 +12,8 @@
 
 	<main
 		class={`
-            transition-all duration-300 ease-in-out
-            ${isOpen ? 'ml-47' : 'ml-20'}
+            transition-all duration-200
+            ${isOpen ? 'ml-55' : 'ml-30'}
           `}
 	>
 		{@render children()}
