@@ -3,7 +3,7 @@
 	import { PencilSparkles, Sparkles } from '@lucide/svelte';
 </script>
 
-<div class="mt-3 flex h-45 w-231 flex-col gap-5 rounded-xl border-[#DFE3F5] px-5 py-4 shadow">
+<div class="mt-13 flex h-45 w-231 flex-col gap-5 rounded-xl border-[#DFE3F5] px-5 py-4 shadow">
 	<div class="flex items-center gap-3">
 		<div class="flex h-8 w-8 items-center justify-center rounded-4xl bg-[#1686FD]">
 			<PencilSparkles color="white" size={18} />
