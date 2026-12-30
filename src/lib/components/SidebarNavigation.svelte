@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Layers, House, Trophy, Flame, Activity, PanelBottom } from 'lucide-svelte';
+	import { Layers, House, Trophy, Flame, Activity, PanelBottom } from '@lucide/svelte';
 	import { page } from '$app/state';
 	import { Tooltip } from 'bits-ui';
 
