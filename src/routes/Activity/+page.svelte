@@ -8,10 +8,15 @@
 	let likesPerMin = $state(0);
 	let postsPerMin = $state(0);
 	let repostsPerMin = $state(0);
+	let range = $state('1h');
 
-	onMount(async () => {
+	async function fetchActivity() {
 		const api = BlueskyApi.getApi();
-		
+		const result = await api.getActivityPerMinute(range);
+	}
+
+	onMount(() => {
+		fetchActivity();
 	});
 </script>
 
@@ -30,5 +35,11 @@
 		repostText="Reposts Per Min"
 	/>
 
-	<ActivityGraph />
+	<ActivityGraph
+		{range}
+		onClick={(selectedRange) => {
+			range = selectedRange;
+			fetchActivity();
+		}}
+	/>
 </div>

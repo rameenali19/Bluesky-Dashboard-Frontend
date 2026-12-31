@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { TrendingUp } from '@lucide/svelte';
 
+	let { onClick, range }: { onClick: (range: string) => void; range: string } = $props();
+
 	const timeRange = [
 		{ value: '15m' },
 		{ value: '30m' },
@@ -24,12 +26,15 @@
 		</div>
 
 		<div class="flex gap-3">
-			{#each timeRange as range}
-				<div
-					class="rounded-lg border border-[#B8D8FF] bg-[#EAF3FF] px-2 py-1 text-center text-xs font-semibold text-[#1686FD] transition hover:scale-105 hover:cursor-pointer"
+			{#each timeRange as time}
+				<button
+					class={`rounded-lg border border-[#B8D8FF] px-2 py-1 text-center text-xs font-semibold text-[#1686FD] transition hover:scale-105 hover:cursor-pointer ${range === time.value ? 'bg-[#1686FD] text-white' : 'bg-[#EAF3FF]'}`}
+					onclick={() => {
+						onClick(time.value);
+					}}
 				>
-					{range.value}
-				</div>
+					{time.value}
+				</button>
 			{/each}
 		</div>
 	</div>
