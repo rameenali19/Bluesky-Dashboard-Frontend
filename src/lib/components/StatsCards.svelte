@@ -1,26 +1,28 @@
 <script lang="ts">
 	import { SquareText, RotateCcwSquare, Heart, Trash } from '@lucide/svelte';
-	import BlueskyApi from '../api/blueskyApi';
-	import { onMount } from 'svelte';
 	import NumberFlow from '@number-flow/svelte';
 
-	const statsCards = [
-		{ text: 'Total Posts', bgColor: 'bg-[#1686FD]', icon: SquareText, id: 'posts' },
-		{ text: 'Total Reposts', bgColor: 'bg-[#079B62]', icon: RotateCcwSquare, id: 'reposts' },
-		{ text: 'Total Likes', bgColor: 'bg-[#f24747]', icon: Heart, id: 'likes' }
-	] as const;
+	let {
+		likeValue,
+		postsValue,
+		repostValue,
+		likeText,
+		postText,
+		repostText
+	}: {
+		likeValue: Number;
+		postsValue: Number;
+		repostValue: Number;
+		likeText: string;
+		postText: string;
+		repostText: string;
+	} = $props();
 
-	let data = $state({
-		likes: 0,
-		posts: 0,
-		reposts: 0
-	});
-
-	onMount(async () => {
-		const api = BlueskyApi.getApi();
-		const result = await api.getDashboardStats();
-		data = result.data;
-	});
+	const statsCards = $derived([
+		{ text: postText, bgColor: 'bg-[#1686FD]', icon: SquareText, count: postsValue },
+		{ text: repostText, bgColor: 'bg-[#079B62]', icon: RotateCcwSquare, count: repostValue },
+		{ text: likeText, bgColor: 'bg-[#f24747]', icon: Heart, count: likeValue }
+	]);
 </script>
 
 <div class="flex justify-start gap-10">
@@ -48,7 +50,7 @@
 				</h1>
 				<h1 class="text-3xl font-bold text-[#17384A]">
 					<NumberFlow
-						value={data[card.id]}
+						value={card.count}
 						trend={0}
 						format={{ notation: 'compact', compactDisplay: 'short' }}
 					/>
