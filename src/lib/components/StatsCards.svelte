@@ -49,7 +49,7 @@
 <div class="flex justify-start gap-10">
 	{#each statsCards as card}
 		<div
-			class={`flex h-24 w-65 justify-start gap-3 rounded-lg  px-4 py-3 shadow ${card.bgColor} border ${card.borderColor} shadow`}
+			class={`flex h-23 w-74 justify-start gap-3 rounded-lg  px-4 py-3 shadow ${card.bgColor} border ${card.borderColor} shadow`}
 		>
 			<div
 				class={`${card.iconColor} rounded-3xl, flex h-12 w-12 items-center justify-center rounded-3xl`}
