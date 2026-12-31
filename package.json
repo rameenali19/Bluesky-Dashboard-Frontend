@@ -44,6 +44,8 @@
 		"apexcharts": "^8.10.2",
 		"axios": "^1.23.0",
 		"bits-ui": "^2.24.4",
-		"svelte-apexcharts": "^1.0.2"
+		"chart.js": "^4.6.4",
+		"svelte-apexcharts": "^1.0.2",
+		"svelte-chartjs": "^4.0.1"
 	}
 }
