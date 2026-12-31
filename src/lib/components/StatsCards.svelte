@@ -19,19 +19,40 @@
 	} = $props();
 
 	const statsCards = $derived([
-		{ text: postText, bgColor: 'bg-[#1686FD]', icon: SquareText, count: postsValue },
-		{ text: repostText, bgColor: 'bg-[#079B62]', icon: RotateCcwSquare, count: repostValue },
-		{ text: likeText, bgColor: 'bg-[#f24747]', icon: Heart, count: likeValue }
+		{
+			text: postText,
+			iconColor: 'bg-[#1686FD]',
+			icon: SquareText,
+			count: postsValue,
+			bgColor: 'bg-[#EAF3FF]',
+			borderColor: 'border-[#B8D8FF]'
+		},
+		{
+			text: repostText,
+			iconColor: 'bg-[#079B62]',
+			icon: RotateCcwSquare,
+			count: repostValue,
+			bgColor: 'bg-[#E5F5E9]',
+			borderColor: 'border-[#A9DDBF]'
+		},
+		{
+			text: likeText,
+			iconColor: 'bg-[#f24747]',
+			icon: Heart,
+			count: likeValue,
+			bgColor: 'bg-[#FCE8E8]',
+			borderColor: 'border-[#F5B8B8]'
+		}
 	]);
 </script>
 
 <div class="flex justify-start gap-10">
 	{#each statsCards as card}
 		<div
-			class="flex h-24 w-65 justify-start gap-3 rounded-lg border border-[#DFE3F5] px-4 py-3 shadow"
+			class={`flex h-24 w-65 justify-start gap-3 rounded-lg  px-4 py-3 shadow ${card.bgColor} border ${card.borderColor} shadow`}
 		>
 			<div
-				class={`${card.bgColor} rounded-3xl, flex h-12 w-12 items-center justify-center rounded-3xl`}
+				class={`${card.iconColor} rounded-3xl, flex h-12 w-12 items-center justify-center rounded-3xl`}
 			>
 				<card.icon
 					size={32}
