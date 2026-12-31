@@ -1,0 +1,43 @@
+<script lang="ts">
+	import { TrendingUp } from '@lucide/svelte';
+
+	const timeRange = [
+		{ value: '15m' },
+		{ value: '30m' },
+		{ value: '1hr' },
+		{ value: '6hr' },
+		{ value: '24hr' }
+	];
+
+	const activity = [
+		{ text: 'Posts', bgColor: 'bg-[#1686FD]' },
+		{ text: 'Reposts', bgColor: 'bg-[#079B62]' },
+		{ text: 'Likes', bgColor: 'bg-[#f24747]' }
+	];
+</script>
+
+<div class="flex h-85 w-243 flex-col gap-2 rounded-lg border border-[#DFE3F5] px-3 py-3">
+	<div class="flex justify-between">
+		<div class="flex items-center gap-2">
+			<TrendingUp color="#0767ce" />
+			<h1 class="text-lg font-bold text-[#17384A]">Activity Over Time</h1>
+		</div>
+
+		<div class="flex gap-3">
+			{#each timeRange as range}
+				<div
+					class="rounded-lg border border-[#B8D8FF] bg-[#EAF3FF] px-2 py-1 text-center text-xs font-semibold text-[#1686FD] transition hover:scale-105 hover:cursor-pointer"
+				>
+					{range.value}
+				</div>
+			{/each}
+		</div>
+	</div>
+
+	<div class="flex items-center gap-2">
+		{#each activity as a}
+			<div class={`rounded-3xl ${a.bgColor} h-2 w-2`}></div>
+			<div class="text-xs font-semibold text-[#56627F]">{a.text}</div>
+		{/each}
+	</div>
+</div>

@@ -41,7 +41,9 @@
 	"dependencies": {
 		"@lucide/svelte": "^1.96.0",
 		"@number-flow/svelte": "^0.4.2",
+		"apexcharts": "^8.10.2",
 		"axios": "^1.23.0",
-		"bits-ui": "^2.24.4"
+		"bits-ui": "^2.24.4",
+		"svelte-apexcharts": "^1.0.2"
 	}
 }
