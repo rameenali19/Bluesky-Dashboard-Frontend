@@ -23,6 +23,10 @@
 
 	onMount(() => {
 		fetchActivity();
+
+		const interval = setInterval(() => {
+			fetchActivity();
+		}, 60000);
 	});
 </script>
 
