@@ -2,6 +2,7 @@
 	import { SquareText, RotateCcwSquare, Heart, Trash } from '@lucide/svelte';
 	import BlueskyApi from '../api/blueskyApi';
 	import { onMount } from 'svelte';
+	import NumberFlow from '@number-flow/svelte';
 
 	const statsCards = [
 		{ text: 'Total Posts', bgColor: 'bg-[#1686FD]', icon: SquareText, id: 'posts' },
@@ -32,7 +33,6 @@
 			>
 				<card.icon
 					size={32}
-					strokeWidtH={3}
 					class={`${
 						card.text === 'Total Posts'
 							? 'fill-white text-[#1686FD]'
@@ -46,7 +46,13 @@
 				<h1 class="text-sm font-semibold text-[#56627F]">
 					{card.text}
 				</h1>
-				<h1 class="text-3xl font-bold text-[#17384A]">{data[card.id]}</h1>
+				<h1 class="text-3xl font-bold text-[#17384A]">
+					<NumberFlow
+						value={data[card.id]}
+						trend={0}
+						format={{ notation: 'compact', compactDisplay: 'short' }}
+					/>
+				</h1>
 			</div>
 		</div>
 	{/each}
