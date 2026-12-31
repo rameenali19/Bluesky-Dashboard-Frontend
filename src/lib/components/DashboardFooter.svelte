@@ -20,12 +20,13 @@
 				<h1 class="font-bold text-[#17384A]">Bluesky is Buzzing!</h1>
 				<h1 class="text-[#56627F]">Track posts, engagement and trends <br />all in one place</h1>
 			</div>
-			<div
+			<a
+				href="/Activity"
 				class="flex w-30 items-center justify-center gap-1 rounded-4xl bg-[#d8e7fa] py-2 transition hover:scale-105 hover:cursor-pointer"
 			>
 				<h1 class="text-xs font-semibold text-[#1686FD]">View Details</h1>
 				<ArrowRight color="#1686FD" strokeWidth={2.5} size={16} />
-			</div>
+			</a>
 		</div>
 	</div>
 </div>
