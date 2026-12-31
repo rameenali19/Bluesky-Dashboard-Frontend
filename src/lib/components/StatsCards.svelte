@@ -16,14 +16,15 @@
 	];
 
 	let data = $state({
+		likes: 0,
 		posts: 0,
-		reposts: 0,
-		likes: 0
+		reposts: 0
 	});
 
 	onMount(async () => {
 		const api = BlueskyApi.getApi();
-		data = await api.getDashboardStats();
+		const result = await api.getDashboardStats();
+		data = result.data;
 	});
 </script>
 
