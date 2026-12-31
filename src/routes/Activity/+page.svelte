@@ -27,6 +27,10 @@
 		const interval = setInterval(() => {
 			fetchActivity();
 		}, 60000);
+
+		return () => {
+			clearInterval(interval);
+		};
 	});
 </script>
 
