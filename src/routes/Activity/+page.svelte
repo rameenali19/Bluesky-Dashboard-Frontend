@@ -5,14 +5,20 @@
 	import BlueskyApi from '#lib/api/blueskyApi.ts';
 	import { onMount } from 'svelte';
 
-	let likesPerMin = $state(0);
-	let postsPerMin = $state(0);
-	let repostsPerMin = $state(0);
 	let range = $state('1h');
+	let data: any[] = $state([]);
+
+	let totalPosts = $derived(data.reduce((total, item) => total + item.posts, 0));
+	let totalLikes = $derived(data.reduce((total, item) => total + item.likes, 0));
+	let totalReposts = $derived(data.reduce((total, item) => total + item.reposts, 0));
+	let postsPerMin = $derived(data.length ? totalPosts / data.length : 0);
+	let likesPerMin = $derived(data.length ? totalLikes / data.length : 0);
+	let repostsPerMin = $derived(data.length ? totalReposts / data.length : 0);
 
 	async function fetchActivity() {
 		const api = BlueskyApi.getApi();
 		const result = await api.getActivityPerMinute(range);
+		data = result.data;
 	}
 
 	onMount(() => {
@@ -37,6 +43,7 @@
 
 	<ActivityGraph
 		{range}
+		{data}
 		onClick={(selectedRange) => {
 			range = selectedRange;
 			fetchActivity();

@@ -1,14 +1,15 @@
 <script lang="ts">
 	import { TrendingUp } from '@lucide/svelte';
 
-	let { onClick, range }: { onClick: (range: string) => void; range: string } = $props();
+	let { onClick, range, data }: { onClick: (range: string) => void; range: string; data: any[] } =
+		$props();
 
 	const timeRange = [
 		{ value: '15m' },
 		{ value: '30m' },
-		{ value: '1hr' },
-		{ value: '6hr' },
-		{ value: '24hr' }
+		{ value: '1h' },
+		{ value: '6h' },
+		{ value: '24h' }
 	];
 
 	const activity = [
@@ -16,6 +17,7 @@
 		{ text: 'Reposts', bgColor: 'bg-[#079B62]' },
 		{ text: 'Likes', bgColor: 'bg-[#f24747]' }
 	];
+
 </script>
 
 <div class="flex h-85 w-243 flex-col gap-2 rounded-lg border border-[#DFE3F5] px-3 py-3">

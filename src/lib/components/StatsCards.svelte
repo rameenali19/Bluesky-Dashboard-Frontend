@@ -71,7 +71,7 @@
 				</h1>
 				<h1 class="text-3xl font-bold text-[#17384A]">
 					<NumberFlow
-						value={card.count}
+						value={card.count.toFixed(2)}
 						trend={0}
 						format={{ notation: 'compact', compactDisplay: 'short' }}
 					/>
