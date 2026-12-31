@@ -7,7 +7,7 @@
 		{ text: 'Total Posts', bgColor: 'bg-[#1686FD]', icon: SquareText, id: 'posts' },
 		{ text: 'Total Reposts', bgColor: 'bg-[#079B62]', icon: RotateCcwSquare, id: 'reposts' },
 		{ text: 'Total Likes', bgColor: 'bg-[#f24747]', icon: Heart, id: 'likes' }
-	];
+	] as const;
 
 	const deleteCards = [
 		{ text: 'Deleted Posts', bgColor: 'bg-[#7883AD]', icon: Trash },
@@ -15,7 +15,11 @@
 		{ text: 'Deleted Likes', bgColor: 'bg-[#7883AD]', icon: Trash }
 	];
 
-	let data = $state(0);
+	let data = $state({
+		posts: 0,
+		reposts: 0,
+		likes: 0
+	});
 
 	onMount(async () => {
 		const api = BlueskyApi.getApi();
@@ -48,7 +52,7 @@
 					<h1 class="text-sm font-semibold text-[#56627F]">
 						{card.text}
 					</h1>
-					<h1 class="text-3xl font-bold text-[#17384A]">data.{card.id}</h1>
+					<h1 class="text-3xl font-bold text-[#17384A]">{data[card.id]}</h1>
 				</div>
 			</div>
 		{/each}
