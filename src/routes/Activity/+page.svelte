@@ -3,9 +3,10 @@
 	import StatsCards from '#lib/components/StatsCards.svelte';
 	import ActivityGraph from '#lib/components/ActivityGraph.svelte';
 	import BlueskyApi from '#lib/api/blueskyApi.ts';
+	import ActivitySummary from '#lib/components/ActivitySummary.svelte';
 	import { onMount } from 'svelte';
 
-	let range = $state('24h');
+	let range = $state('1h');
 	let data: any[] = $state([]);
 
 	let totalPosts = $derived(data.reduce((total, item) => total + item.posts, 0));
@@ -57,4 +58,6 @@
 			fetchActivity();
 		}}
 	/>
+
+	<ActivitySummary {data} />
 </div>
