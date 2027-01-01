@@ -5,7 +5,7 @@
 	import BlueskyApi from '#lib/api/blueskyApi.ts';
 	import { onMount } from 'svelte';
 
-	let range = $state('1h');
+	let range = $state('24h');
 	let data: any[] = $state([]);
 
 	let totalPosts = $derived(data.reduce((total, item) => total + item.posts, 0));
@@ -34,7 +34,7 @@
 	});
 </script>
 
-<div class="mt-3 mb-4 flex flex-col gap-8">
+<div class="mt-3 flex flex-col gap-10">
 	<PageHeader
 		title="Activity Overview"
 		subtitle="Monitor real-time Bluesky engagement and event trends"
