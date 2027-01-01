@@ -6,8 +6,18 @@
 	let {
 		unsyncedPosts,
 		unsyncedReposts,
-		unsyncedLikes
-	}: { unsyncedPosts: Number; unsyncedReposts: Number; unsyncedLikes: Number } = $props();
+		unsyncedLikes,
+		totalPosts,
+		totalLikes,
+		totalReposts
+	}: {
+		unsyncedPosts: Number;
+		unsyncedReposts: Number;
+		unsyncedLikes: Number;
+		totalPosts: Number;
+		totalLikes: Number;
+		totalReposts: Number;
+	} = $props();
 
 	const postgresData = $derived([
 		{
@@ -26,9 +36,9 @@
 		{
 			text: 'Total Records',
 			explanation: 'Total records in PostgreSQL (source of truth)',
-			likes: 0,
-			posts: 0,
-			reposts: 0,
+			likes: totalLikes,
+			posts: totalPosts,
+			reposts: totalReposts,
 			type: 'Total',
 			icon: Database,
 			bgColor: 'bg-[#F5FBF7]',

@@ -40,6 +40,11 @@ class BlueskyApi {
     const request = await this.apiClient.get("/api/pipeline/unsynced-count");
     return request.data;
   }
+
+  async getPostgresRowsCount() {
+    const request = await this.apiClient.get("/api/pipeline/rows-count");
+    return request.data;
+  }
 }
 
 export default BlueskyApi;
