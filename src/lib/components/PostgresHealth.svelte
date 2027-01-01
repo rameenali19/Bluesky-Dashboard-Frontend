@@ -3,14 +3,20 @@
 	import { RefreshCcw, Database, SquareText, RotateCcwSquare, Heart } from '@lucide/svelte';
 	import NumberFlow from '@number-flow/svelte';
 
+	let {
+		unsyncedPosts,
+		unsyncedReposts,
+		unsyncedLikes
+	}: { unsyncedPosts: Number; unsyncedReposts: Number; unsyncedLikes: Number } = $props();
+
 	const postgresData = $derived([
 		{
 			text: 'Unsynced (Pending Sync)',
 			explanation: 'Records waiting to be processed by the CDC pipeline',
-			likes: 0,
-			posts: 0,
-			reposts: 0,
-			type: 'Unsyned',
+			likes: unsyncedLikes,
+			posts: unsyncedPosts,
+			reposts: unsyncedReposts,
+			type: 'Unsynced',
 			icon: RefreshCcw,
 			bgColor: 'bg-[#FEF7F7]',
 			borderColor: 'border-[#EBCFD4]',
@@ -63,7 +69,7 @@
 	];
 </script>
 
-<div class="flex h-85 w-full flex-col gap-4 rounded-xl border border-[#DFE3F5] px-5 py-4 shadow">
+<div class="flex h-90 w-full flex-col gap-4 rounded-xl border border-[#DFE3F5] px-5 py-4 shadow">
 	<div class="flex items-center gap-3">
 		<img src={PostgresLogo} alt="Postgres Logo" class="h-9 w-9" />
 		<div class="flex flex-col gap-1">
@@ -77,21 +83,21 @@
 	<div class="flex items-center gap-3">
 		{#each postgresData as item}
 			<div
-				class={`${item.bgColor} ${item.borderColor} w-full rounded-lg ${item.borderColor} flex flex-col gap-5 border p-5`}
+				class={`${item.bgColor} ${item.borderColor} w-full rounded-lg ${item.borderColor} flex h-65 flex-col gap-7 border p-5`}
 			>
-				<div class="flex gap-3">
+				<div class="flex items-center gap-3">
 					<div class={`flex h-10 w-10 items-center justify-center ${item.iconBg} rounded-lg`}>
 						<item.icon color={item.iconColor} size={24} />
 					</div>
 					<div class="flex flex-col gap-2">
-						<h1 class="text-md font-bold text-[#17384A]">{item.text}</h1>
+						<h1 class="text-lg font-bold text-[#17384A]">{item.text}</h1>
 						<h1 class="text-xs font-semibold text-[#56627F]">{item.explanation}</h1>
 					</div>
 				</div>
 
-				<div class="item-center flex justify-between gap-2">
+				<div class="item-center flex gap-2">
 					{#each icons as iconItem}
-						<div class="flex flex-col items-center gap-2">
+						<div class="flex w-full flex-col items-center gap-2">
 							<div
 								class={`flex h-10 w-10 items-center justify-center ${iconItem.iconBg} rounded-lg`}
 							>

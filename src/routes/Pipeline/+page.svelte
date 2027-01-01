@@ -13,13 +13,20 @@
 	});
 
 	let postCount = $state(0);
+	let unsyncedPosts = $state(0);
+	let unsyncedReposts = $state(0);
+	let unsyncedLikes = $state(0);
 
 	onMount(async () => {
 		const api = BlueskyApi.getApi();
-		const result = await api.getDocumentCount();
-		mongoDBData = result.data;
+		const mongoResult = await api.getDocumentCount();
+		mongoDBData = mongoResult.data;
 		const postResult = await api.getDashboardStats();
 		postCount = postResult.data.posts;
+		const unsyncedRows = await api.getUnsyncedRows();
+		unsyncedLikes = unsyncedRows.data.likes;
+		unsyncedReposts = unsyncedRows.data.reposts;
+		unsyncedPosts = unsyncedRows.data.posts;
 	});
 </script>
 
@@ -31,5 +38,5 @@
 
 	<MongoDBHealth {mongoDBData} {postCount} />
 
-	<PostgresHealth />
+	<PostgresHealth {unsyncedLikes} {unsyncedPosts} {unsyncedReposts} />
 </div>

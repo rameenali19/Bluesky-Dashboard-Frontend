@@ -35,6 +35,11 @@ class BlueskyApi {
     const request = await this.apiClient.get("/api/pipeline/document-count");
     return request.data;
   }
+
+  async getUnsyncedRows() {
+    const request = await this.apiClient.get("/api/pipeline/unsynced-count");
+    return request.data;
+  }
 }
 
 export default BlueskyApi;
