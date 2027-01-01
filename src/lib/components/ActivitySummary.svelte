@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { Flame, ChartColumnIncreasing, Clock8 } from '@lucide/svelte';
 	let { data }: { data: any[] } = $props();
+	import NumberFlow from '@number-flow/svelte';
 
 	let maxTimeEvents = $derived(Math.max(0, ...data.map((item) => item.total_activity)));
 	let maxEventTime = $derived(
@@ -11,7 +12,8 @@
 		maxEventTime
 			? new Date(maxEventTime).toLocaleTimeString([], {
 					hour: '2-digit',
-					minute: '2-digit'
+					minute: '2-digit',
+					hour12: true
 				})
 			: ''
 	);
@@ -56,7 +58,17 @@
 
 			<div class="flex flex-col gap-1">
 				<h1 class="text-sm font-semibold text-[#56627F]">{item.text}</h1>
-				<p class="text-2xl font-bold text-[#1A1A1A]">{item.count}</p>
+				<p class="text-2xl font-bold text-[#1A1A1A]">
+					{#if typeof item.count === 'number'}
+						<NumberFlow
+							value={item.count}
+							trend={0}
+							format={{ notation: 'compact', compactDisplay: 'short' }}
+						/>
+					{:else}
+						{item.count}
+					{/if}
+				</p>
 				<p class="text-sm font-semibold text-[#56627F]">{item.explanation}</p>
 			</div>
 		</div>

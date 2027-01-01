@@ -37,7 +37,8 @@
 		data.map((item) => {
 			return new Date(item.timestamp).toLocaleTimeString([], {
 				hour: '2-digit',
-				minute: '2-digit'
+				minute: '2-digit',
+				hour12: true
 			});
 		})
 	);
@@ -105,7 +106,7 @@
 					display: false
 				},
 				ticks: {
-					maxTicksLimit: 15
+					maxTicksLimit: 10
 				}
 			},
 			y: {
