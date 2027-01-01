@@ -22,10 +22,17 @@ class BlueskyApi {
     return request.data;
   }
 
+  //Getting activity per minute
   async getActivityPerMinute(range: string) {
     const request = await this.apiClient.get('api/stats/activity-per-minute', {
       params: { range }
     })
+    return request.data;
+  }
+
+  //Getting document's count from mongodb
+  async getDocumentCount() {
+    const request = await this.apiClient.get("/api/pipeline/document-count");
     return request.data;
   }
 }
