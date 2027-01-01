@@ -13,7 +13,7 @@
 	<main
 		class={`
             transition-all duration-200
-            ${isOpen ? 'ml-55' : 'ml-30'}
+            ${isOpen ? 'ml-50' : 'ml-23'}
           `}
 	>
 		{@render children()}
