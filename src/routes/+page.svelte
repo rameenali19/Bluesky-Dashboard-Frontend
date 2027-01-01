@@ -24,7 +24,7 @@
 	});
 </script>
 
-<div class="m-4 flex flex-col gap-10">
+<div class="mt-3 mr-10 flex flex-col gap-10">
 	<div class=" flex flex-col gap-6">
 		<PageHeader title="Stats Overview" subtitle="An overview of Bluesky activity" />
 		<StatsCards

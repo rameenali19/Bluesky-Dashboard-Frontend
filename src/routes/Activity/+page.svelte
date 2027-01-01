@@ -35,7 +35,7 @@
 	});
 </script>
 
-<div class="m-4 flex flex-col gap-10 mb-5">
+<div class="mt-4 mr-10 mb-5 flex flex-col gap-10">
 	<PageHeader
 		title="Activity Overview"
 		subtitle="Monitor real-time Bluesky engagement and event trends"
