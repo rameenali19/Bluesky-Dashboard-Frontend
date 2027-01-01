@@ -17,30 +17,34 @@
 	const summary = $derived([
 		{
 			text: 'Peak Activity',
-			bgColor: 'bg-[#FFF0DB]',
-			iconColor: '#FF7A00',
+			iconColor: 'bg-[#FF7A00]',
 			icon: Flame,
-			count: formattedTime
+			count: formattedTime,
+			bgColor: 'bg-[#FFF0DB]',
+			borderColor: 'border-[#FFD6A3]'
 		},
 		{
 			text: 'Total Events',
-			bgColor: 'bg-[#F0E8FF]',
-			iconColor: '#8B5CF6',
+			iconColor: 'bg-[#8B5CF6]',
 			icon: ChartColumnIncreasing,
-			count: totalEvents
+			count: totalEvents,
+			bgColor: 'bg-[#F0E8FF]',
+			borderColor: 'border-[#D8C5FF]'
 		}
 	]);
 </script>
 
-<div class="mt-6 flex justify-between">
+<div class="mt-6 flex justify-between gap-20">
 	{#each summary as item}
-		<div class="flex w-full justify-start gap-2">
-			<div class="flex h-10 w-10 items-center justify-center rounded-full {item.bgColor}">
+		<div
+			class={`flex w-full justify-start gap-2 ${item.bgColor} border ${item.borderColor} rounded-lg px-3 py-3 shadow`}
+		>
+			<div class="flex h-10 w-10 items-center justify-center rounded-full {item.iconColor}">
 				<item.icon
-					color={item.iconColor}
+					color="white"
 					size={24}
 					stroke-width={2.5}
-					class={`${item.icon === Flame ? 'fill-[#FF7A00]' : ''}`}
+					class={`${item.icon === Flame ? 'white' : ''}`}
 				/>
 			</div>
 
