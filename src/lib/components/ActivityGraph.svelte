@@ -117,7 +117,7 @@
 	};
 </script>
 
-<div class="flex h-120 w-243 flex-col gap-5 rounded-lg border border-[#DFE3F5] px-3 py-3">
+<div class="flex h-120 w-full flex-col gap-5 rounded-lg border border-[#DFE3F5] px-3 py-3">
 	<div class="flex justify-between">
 		<div class="flex items-center gap-2">
 			<TrendingUp color="#0767ce" />
@@ -141,5 +141,4 @@
 	<div class="h-100 w-full">
 		<Line data={chartData} options={chartOptions} />
 	</div>
-
 </div>
