@@ -3,10 +3,18 @@
 	import { FileText, Hash, Tags, ChartNoAxesCombined } from '@lucide/svelte';
 	import NumberFlow from '@number-flow/svelte';
 
-	const documents = [
+	let {
+		mongoDBData,
+		postCount
+	}: {
+		mongoDBData: { keywords: number; hashtags: number; activity: number; dashboard: number };
+		postCount: number;
+	} = $props();
+
+	const documents = $derived([
 		{
 			text: 'Posts',
-			count: 1000,
+			count: postCount,
 			icon: FileText,
 			iconColor: '#1686FD',
 			iconBg: 'bg-[#D7EBFF]',
@@ -15,7 +23,7 @@
 		},
 		{
 			text: 'Trending Keywords',
-			count: 1000,
+			count: mongoDBData.keywords,
 			icon: Hash,
 			iconColor: '#764FCC',
 			iconBg: 'bg-[#E7DFFF]',
@@ -23,8 +31,8 @@
 			backgroundColor: 'bg-[#F9F8FD]'
 		},
 		{
-			text: 'Trending Hashtagss',
-			count: 1000,
+			text: 'Trending Hashtags',
+			count: mongoDBData.hashtags,
 			icon: Tags,
 			iconColor: '#2E8769',
 			iconBg: 'bg-[#C7F7E7]',
@@ -33,7 +41,7 @@
 		},
 		{
 			text: 'Activity Per Minute',
-			count: 1000,
+			count: mongoDBData.activity,
 			icon: ChartNoAxesCombined,
 			iconColor: '#F24747',
 			iconBg: 'bg-[#FFDBDA]',
@@ -42,14 +50,14 @@
 		},
 		{
 			text: 'Dashboard Stats',
-			count: 1000,
+			count: mongoDBData.dashboard,
 			icon: FileText,
 			iconColor: '#243A59',
 			iconBg: 'bg-[#E2EAF2]',
 			borderColor: 'border-[#D3DDE6]',
 			backgroundColor: 'bg-[#F9FBFC]'
 		}
-	];
+	]);
 </script>
 
 <div class="flex h-73 w-full flex-col gap-4 rounded-xl border border-[#DFE3F5] px-5 py-4 shadow">
