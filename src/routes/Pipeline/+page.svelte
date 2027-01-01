@@ -3,6 +3,7 @@
 	import MongoDBHealth from '#lib/components/MongoDBHealth.svelte';
 	import BlueskyApi from '#lib/api/blueskyApi.ts';
 	import { onMount } from 'svelte';
+	import PostgresHealth from '#lib/components/PostgresHealth.svelte';
 
 	let mongoDBData = $state({
 		keywords: 0,
@@ -29,4 +30,6 @@
 	/>
 
 	<MongoDBHealth {mongoDBData} {postCount} />
+
+	<PostgresHealth />
 </div>
