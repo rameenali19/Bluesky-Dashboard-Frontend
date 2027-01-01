@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { SquareText, RotateCcwSquare, Heart, Trash } from '@lucide/svelte';
+	import { SquareText, RotateCcwSquare, Heart } from '@lucide/svelte';
 	import NumberFlow from '@number-flow/svelte';
 
 	let {

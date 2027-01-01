@@ -1,6 +1,7 @@
 <script lang="ts">
 	import PostgresLogo from '../assets/images/postgres_logo.png';
-	import { RefreshCcw, Database } from '@lucide/svelte';
+	import { RefreshCcw, Database, SquareText, RotateCcwSquare, Heart } from '@lucide/svelte';
+	import NumberFlow from '@number-flow/svelte';
 
 	const postgresData = $derived([
 		{
@@ -12,7 +13,9 @@
 			type: 'Unsyned',
 			icon: RefreshCcw,
 			bgColor: 'bg-[#FEF7F7]',
-			borderColor: 'border-[#EBCFD4]'
+			borderColor: 'border-[#EBCFD4]',
+			iconColor: '#F24747',
+			iconBg: 'bg-[#FFDBDA]'
 		},
 		{
 			text: 'Total Records',
@@ -23,9 +26,41 @@
 			type: 'Total',
 			icon: Database,
 			bgColor: 'bg-[#F5FBF7]',
-			borderColor: 'border-[#CBE5D9]'
+			borderColor: 'border-[#CBE5D9]',
+			iconColor: '#1686FD',
+			iconBg: 'bg-[#D7EBFF]'
 		}
 	]);
+
+	const icons: {
+		icon: typeof Heart;
+		iconColor: string;
+		iconBg: string;
+		text: string;
+		key: 'likes' | 'posts' | 'reposts';
+	}[] = [
+		{
+			icon: Heart,
+			iconColor: '#F24747',
+			iconBg: 'bg-[#FFDBDA]',
+			text: 'Likes',
+			key: 'likes'
+		},
+		{
+			icon: SquareText,
+			iconColor: '#1686FD',
+			iconBg: 'bg-[#D7EBFF]',
+			text: 'Posts',
+			key: 'posts'
+		},
+		{
+			icon: RotateCcwSquare,
+			iconColor: '#2E8769',
+			iconBg: 'bg-[#C7F7E7]',
+			text: 'Reposts',
+			key: 'reposts'
+		}
+	];
 </script>
 
 <div class="flex h-85 w-full flex-col gap-4 rounded-xl border border-[#DFE3F5] px-5 py-4 shadow">
@@ -39,5 +74,42 @@
 		</div>
 	</div>
 
-	<div class="flex items-center gap-3"></div>
+	<div class="flex items-center gap-3">
+		{#each postgresData as item}
+			<div
+				class={`${item.bgColor} ${item.borderColor} w-full rounded-lg ${item.borderColor} flex flex-col gap-5 border p-5`}
+			>
+				<div class="flex gap-3">
+					<div class={`flex h-10 w-10 items-center justify-center ${item.iconBg} rounded-lg`}>
+						<item.icon color={item.iconColor} size={24} />
+					</div>
+					<div class="flex flex-col gap-2">
+						<h1 class="text-md font-bold text-[#17384A]">{item.text}</h1>
+						<h1 class="text-xs font-semibold text-[#56627F]">{item.explanation}</h1>
+					</div>
+				</div>
+
+				<div class="item-center flex justify-between gap-2">
+					{#each icons as iconItem}
+						<div class="flex flex-col items-center gap-2">
+							<div
+								class={`flex h-10 w-10 items-center justify-center ${iconItem.iconBg} rounded-lg`}
+							>
+								<iconItem.icon color={iconItem.iconColor} size={24} />
+							</div>
+							<h1 class="text-xs font-semibold text-[#56627F]">{iconItem.text}</h1>
+							<h1 class="text-lg font-bold text-[#17384A]">
+								<NumberFlow
+									value={item[iconItem.key]}
+									trend={0}
+									format={{ notation: 'compact', compactDisplay: 'short' }}
+								/>
+							</h1>
+							<h1 class="text-xs font-semibold text-[#56627F]">{item.type}</h1>
+						</div>
+					{/each}
+				</div>
+			</div>
+		{/each}
+	</div>
 </div>
