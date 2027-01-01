@@ -46,7 +46,7 @@
 	]);
 </script>
 
-<div class="flex justify-start gap-10">
+<div class="flex justify-between gap-10">
 	{#each statsCards as card}
 		<div
 			class={`flex h-23 w-full justify-start gap-3 rounded-lg  px-2 py-3 shadow ${card.bgColor} border ${card.borderColor} shadow`}
@@ -57,9 +57,9 @@
 				<card.icon
 					size={32}
 					class={`${
-						card.text === 'Total Posts'
+						card.text === postText
 							? 'fill-white text-[#1686FD]'
-							: card.text === 'Total Likes'
+							: card.text === likeText
 								? 'fill-white text-[#f24747]'
 								: 'text-[white]'
 					}`}
